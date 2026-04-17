@@ -1,0 +1,371 @@
+[
+    {
+        "id": "03be2dec6ad05360",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c03dcf261ceaa434",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b521ceb8977146a4",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6a9710e30b24ab08",
+        "type": "tab",
+        "label": "Flow 4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4946352a82616ef5",
+        "type": "tab",
+        "label": "Flow 5",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "67709cecdcaf8b49",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "host.docker.internal",
+        "port": "",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f70b794d8598c6a2",
+        "type": "http in",
+        "z": "03be2dec6ad05360",
+        "name": "telemetry",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 240,
+        "y": 220,
+        "wires": [
+            [
+                "41b8b38bb2d893b9",
+                "69b8c709b05a9e99"
+            ]
+        ]
+    },
+    {
+        "id": "69b8c709b05a9e99",
+        "type": "http response",
+        "z": "03be2dec6ad05360",
+        "name": "response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 640,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "41b8b38bb2d893b9",
+        "type": "debug",
+        "z": "03be2dec6ad05360",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "5246856d249d613f",
+        "type": "http in",
+        "z": "c03dcf261ceaa434",
+        "name": "telemetry",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 280,
+        "y": 140,
+        "wires": [
+            [
+                "d843a80acffb6083",
+                "cb6371b1fe66ce2c"
+            ]
+        ]
+    },
+    {
+        "id": "f85885cb4cabf831",
+        "type": "http response",
+        "z": "c03dcf261ceaa434",
+        "name": "response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 680,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "d843a80acffb6083",
+        "type": "debug",
+        "z": "c03dcf261ceaa434",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cb6371b1fe66ce2c",
+        "type": "function",
+        "z": "c03dcf261ceaa434",
+        "name": "function 1",
+        "func": "msg.clientIP = msg.req.socket.remoteAddress;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "f85885cb4cabf831"
+            ]
+        ]
+    },
+    {
+        "id": "dcf427dffb8ee76a",
+        "type": "http in",
+        "z": "b521ceb8977146a4",
+        "name": "",
+        "url": "/api/sensor/:id",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 180,
+        "wires": [
+            [
+                "b7acd4d04a751009",
+                "9b30c4c765829b19"
+            ]
+        ]
+    },
+    {
+        "id": "b7acd4d04a751009",
+        "type": "debug",
+        "z": "b521ceb8977146a4",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "9b30c4c765829b19",
+        "type": "http response",
+        "z": "b521ceb8977146a4",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 450,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "1675ad1f5c3bab8f",
+        "type": "http in",
+        "z": "b521ceb8977146a4",
+        "name": "",
+        "url": "/api/telemetry",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 340,
+        "wires": [
+            [
+                "31b8bd619e8e4554",
+                "f181e3cd48f46c8f"
+            ]
+        ]
+    },
+    {
+        "id": "31b8bd619e8e4554",
+        "type": "debug",
+        "z": "b521ceb8977146a4",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "f181e3cd48f46c8f",
+        "type": "http response",
+        "z": "b521ceb8977146a4",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 450,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "0f63cae036e88d61",
+        "type": "http in",
+        "z": "6a9710e30b24ab08",
+        "name": "",
+        "url": "/api/secure-data",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 220,
+        "y": 140,
+        "wires": [
+            [
+                "bcc5eec258941433",
+                "f0d1d667e7baa26d"
+            ]
+        ]
+    },
+    {
+        "id": "bcc5eec258941433",
+        "type": "debug",
+        "z": "6a9710e30b24ab08",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 420,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "f0d1d667e7baa26d",
+        "type": "http response",
+        "z": "6a9710e30b24ab08",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 410,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "2a0bec2688087a29",
+        "type": "inject",
+        "z": "4946352a82616ef5",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"temperature\":25.5, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 210,
+        "y": 200,
+        "wires": [
+            [
+                "8ee3df8c6ad4654b"
+            ]
+        ]
+    },
+    {
+        "id": "8ee3df8c6ad4654b",
+        "type": "mqtt out",
+        "z": "4946352a82616ef5",
+        "name": "",
+        "topic": "campus/lab1/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "67709cecdcaf8b49",
+        "x": 570,
+        "y": 200,
+        "wires": []
+    }
+]
